@@ -15,17 +15,14 @@ jobs:
           {
             name: linux,
             runner: ubuntu-latest,
-            python_venv_activate: source .venv/bin/activate,
           },
           {
             name: macos,
             runner: macos-latest,
-            python_venv_activate: source .venv/bin/activate,
           },
           {
             name: windows,
             runner: windows-latest,
-            python_venv_activate: .venv/Scripts/Activate.ps1,
           },
         ]
         py_version:
@@ -35,7 +32,7 @@ jobs:
           - '3.12'
           - '3.13'
           - '3.14'
-          - '3.x' # Explicit latest
+          - '3' # Explicit latest
 
     steps:
       - name: Checkout
@@ -43,29 +40,22 @@ jobs:
 
       - name: Install dependencies
         if: matrix.os.name == 'linux'
-        run: sudo apt-get install -y build-essential make binutils-mips-linux-gnu wget
-
-      - name: Print Python version
         run: |
-          python3 --version
+          sudo apt-get update
+          sudo apt-get install -y build-essential make binutils-mips-linux-gnu wget
 
-      - name: Set up Python ${{ matrix.py_version }}
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.py_version }}
+      - name: Install uv
+        uses: astral-sh/setup-uv@main
 
-      - name: Setup Python venv
+      - name: Setup Python ${{ matrix.py_version }} venv
         run: |
-          python3 --version
-          python3 -m venv .venv
-          ${{ matrix.os.python_venv_activate }}
-          python3 --version
+          uv venv .venv --no-config -p ${{ matrix.py_version }}
+          uv run --no-config --no-build --no-sync python --version
 
       - name: Install Python dependencies
         run: |
-          ${{ matrix.os.python_venv_activate }}
-          python3 -m pip install -U -r requirements.txt
-          python3 -m pip install -e .
+          uv pip install -U -r requirements.txt
+          uv pip install -e .
 
       - name: Build `basic_app` on ${{ matrix.os.name }}
         if: matrix.os.name == 'linux'
@@ -78,6 +68,5 @@ jobs:
 
       - name: Run the test
         run: |
-          ${{ matrix.os.python_venv_activate }}
-          python3 test.py
-          python3 test_n64_entrypoints.py
+          uv run test.py
+          uv run test_n64_entrypoints.py
