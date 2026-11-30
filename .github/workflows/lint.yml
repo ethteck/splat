@@ -12,20 +12,24 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@main
 
-      - name: Set up Python 3.9
-        uses: actions/setup-python@v6
-        with:
-          python-version: 3.9
+      - name: Install uv
+        uses: astral-sh/setup-uv@main
+
+      - name: Setup Python venv
+        run: |
+          uv venv .venv --no-config -p 3.9
+          uv run --no-config --no-build --no-sync python --version
 
       - name: Install Dependencies
         run: |
-          pip install ruff
-          pip install -r requirements.txt
-          pip install types-PyYAML
-          pip install -e .
+          uv pip install ruff
+          uv pip install -r requirements.txt
+          uv pip install types-PyYAML
+          uv pip install -e .
 
       - name: ruff splat lib
-        run: ruff check src/splat
+        run: |
+          uv run ruff check src/splat
 
   ruff_lint_programs_checks:
     runs-on: ubuntu-latest
@@ -34,59 +38,71 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@main
 
-      - name: Set up Python 3.9
-        uses: actions/setup-python@v6
-        with:
-          python-version: 3.9
+      - name: Install uv
+        uses: astral-sh/setup-uv@main
+
+      - name: Setup Python venv
+        run: |
+          uv venv .venv --no-config -p 3.9
+          uv run --no-config --no-build --no-sync python --version
 
       - name: Install Dependencies
         run: |
-          pip install ruff
-          pip install -r requirements.txt
-          pip install types-PyYAML
+          uv pip install ruff
+          uv pip install -r requirements.txt
+          uv pip install types-PyYAML
 
       - name: ruff
-        run: ruff check .
+        run: |
+          uv run ruff check .
 
   mypy_splat_checks:
     runs-on: ubuntu-latest
     name: mypy splat lib
     steps:
-    - name: Checkout repo
-      uses: actions/checkout@main
+      - name: Checkout repo
+        uses: actions/checkout@main
 
-    - name: Set up Python 3.9
-      uses: actions/setup-python@v6
-      with:
-        python-version: 3.9
+      - name: Install uv
+        uses: astral-sh/setup-uv@main
 
-    - name: Install Dependencies
-      run: |
-        pip install mypy
-        pip install -r requirements.txt
-        pip install types-PyYAML
-        pip install -e .
+      - name: Setup Python venv
+        run: |
+          uv venv .venv --no-config -p 3.9
+          uv run --no-config --no-build --no-sync python --version
 
-    - name: mypy splat lib
-      run: mypy --show-column-numbers --hide-error-context src/splat
+      - name: Install Dependencies
+        run: |
+          uv pip install mypy
+          uv pip install -r requirements.txt
+          uv pip install types-PyYAML
+          uv pip install -e .
+
+      - name: mypy splat lib
+        run: |
+          uv run mypy --show-column-numbers --hide-error-context src/splat
 
   mypy_programs_checks:
     runs-on: ubuntu-latest
     name: mypy splat programs
     steps:
-    - name: Checkout repo
-      uses: actions/checkout@main
+      - name: Checkout repo
+        uses: actions/checkout@main
 
-    - name: Set up Python 3.9
-      uses: actions/setup-python@v6
-      with:
-        python-version: 3.9
+      - name: Install uv
+        uses: astral-sh/setup-uv@main
 
-    - name: Install Dependencies
-      run: |
-        pip install mypy
-        pip install -r requirements.txt
-        pip install types-PyYAML
+      - name: Setup Python venv
+        run: |
+          uv venv .venv --no-config -p 3.9
+          uv run --no-config --no-build --no-sync python --version
 
-    - name: mypy
-      run: mypy --show-column-numbers --hide-error-context *.py
+      - name: Install Dependencies
+        run: |
+          uv pip install mypy
+          uv pip install -r requirements.txt
+          uv pip install types-PyYAML
+
+      - name: mypy
+        run: |
+          uv run mypy --show-column-numbers --hide-error-context *.py
