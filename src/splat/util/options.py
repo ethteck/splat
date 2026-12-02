@@ -445,7 +445,9 @@ def _parse_yaml(
         elif include_asm_macro_style == "snc":
             return "snc"
         else:
-            raise ValueError(f"Invalid include_asm_macro_style: {include_asm_macro_style}")
+            raise ValueError(
+                f"Invalid include_asm_macro_style: {include_asm_macro_style}"
+            )
 
     default_ld_bss_is_noload = True
     if platform == "psx":
