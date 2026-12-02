@@ -77,7 +77,10 @@ class Ps2Elf:
                 log.write("Elf file is not an EXEC type.", status="warn")
                 return None
 
-            if Elf32Constants.Elf32HeaderFlag._5900 not in elf.elfFlags and Elf32Constants.Elf32HeaderFlag.ARCH_2 not in elf.elfFlags:
+            if (
+                Elf32Constants.Elf32HeaderFlag._5900 not in elf.elfFlags
+                and Elf32Constants.Elf32HeaderFlag.ARCH_2 not in elf.elfFlags
+            ):
                 log.write("Missing 5900 flag", status="warn")
                 return None
 
