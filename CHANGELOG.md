@@ -1,5 +1,12 @@
 # splat Release Notes
 
+### 0.51.0
+
+* Improve PSP support by adding:
+  * Support for parsing PSP (E)BOOT files (by piggy backing off the existing PS2 code).
+  * SNC compiler option.
+  * New `snc` option for `include_asm_macro_style`.
+
 ### 0.50.1
 
 * Emit full .s file for `hasm` segments when `make_full_disasm_for_code` is enabled.
